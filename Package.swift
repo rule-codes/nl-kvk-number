@@ -15,13 +15,13 @@ let package = Package(
         .library(name: "NL KVK Number", targets: ["NL KVK Number"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/nl", branch: "main"),
+        .package(url: "https://github.com/rule-codes/nl", branch: "main")
     ],
     targets: [
         .target(
             name: "NL KVK Number",
             dependencies: [
-                .product(name: "NL", package: "nl"),
+                .product(name: "NL", package: "nl")
             ]
         ),
         .testTarget(
