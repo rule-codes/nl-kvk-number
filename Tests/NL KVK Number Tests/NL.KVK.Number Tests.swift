@@ -39,4 +39,35 @@ extension `NL.KVK.Number Tests`.Test.`Edge Case` {
             try NL.KVK.Number("6959 9084")
         }
     }
+
+    @Test
+    func `text is never cleaned up`() throws {
+        #expect(throws: NL.KVK.Number.Error.invalidCharacter) {
+            try NL.KVK.Number("6959.9084")
+        }
+        #expect(throws: NL.KVK.Number.Error.invalidCharacter) {
+            try NL.KVK.Number(" 69599084")
+        }
+        #expect(throws: NL.KVK.Number.Error.invalidLength(7)) {
+            try NL.KVK.Number("1234567")
+        }
+        #expect(try NL.KVK.Number("01234567").value == "01234567")
+    }
+
+    @Test
+    func `non-ASCII digits are refused`() {
+        #expect(throws: NL.KVK.Number.Error.invalidCharacter) {
+            try NL.KVK.Number("6959908١")
+        }
+    }
+
+    @Test
+    func `characters are checked before length`() {
+        #expect(throws: NL.KVK.Number.Error.invalidCharacter) {
+            try NL.KVK.Number("6959 908")
+        }
+        #expect(throws: NL.KVK.Number.Error.invalidCharacter) {
+            try NL.KVK.Number("1.2")
+        }
+    }
 }
