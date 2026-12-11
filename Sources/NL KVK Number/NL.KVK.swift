@@ -1,3 +1,3 @@
 extension NL {
-    public enum KVK {}
+    @frozen public enum KVK {}
 }
