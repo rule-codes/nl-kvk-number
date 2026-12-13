@@ -6,7 +6,9 @@
     extension Allocations {
         @Test
         func `NL.KVK.Number.init(_:)`() {
-            Self.record("NL.KVK.Number.init(_:)", expected: 0) { Benchmark.consume(try? NL.KVK.Number("69599084")) }
+            Self.record("NL.KVK.Number.init(_:)", expected: 0) {
+                do { Benchmark.consume(try NL.KVK.Number("69599084")) } catch {}
+            }
         }
 
         @Test
