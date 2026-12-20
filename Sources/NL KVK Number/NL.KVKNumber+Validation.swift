@@ -1,5 +1,5 @@
-extension NL.KVK.Number {
-    public init(_ text: some StringProtocol) throws(NL.KVK.Number.Error) {
+extension NL.KVKNumber {
+    public init(_ text: some StringProtocol) throws(NL.KVKNumber.Error) {
         let bytes = text.utf8
         guard bytes.allSatisfy((UInt8(ascii: "0")...UInt8(ascii: "9")).contains) else {
             throw .invalidCharacter
@@ -11,6 +11,6 @@ extension NL.KVK.Number {
     }
 }
 
-extension NL.KVK.Number: CustomStringConvertible {
+extension NL.KVKNumber: CustomStringConvertible {
     public var description: String { value }
 }

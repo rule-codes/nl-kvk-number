@@ -5,16 +5,16 @@
 
     extension Allocations {
         @Test
-        func `NL.KVK.Number.init(_:)`() {
-            Self.record("NL.KVK.Number.init(_:)", expected: 0) {
-                do { Benchmark.consume(try NL.KVK.Number("69599084")) } catch {}
+        func `NL.KVKNumber.init(_:)`() {
+            Self.record("NL.KVKNumber.init(_:)", expected: 0) {
+                do { Benchmark.consume(try NL.KVKNumber("69599084")) } catch {}
             }
         }
 
         @Test
-        func `NL.KVK.Number.description`() throws {
-            let number = try NL.KVK.Number("69599084")
-            Self.record("NL.KVK.Number.description", expected: 0) { Benchmark.consume(number.description) }
+        func `NL.KVKNumber.description`() throws {
+            let number = try NL.KVKNumber("69599084")
+            Self.record("NL.KVKNumber.description", expected: 0) { Benchmark.consume(number.description) }
         }
     }
 #endif

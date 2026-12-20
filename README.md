@@ -20,6 +20,5 @@ Class: standard.
 
 ### NL_KVK_Number
 
-- `NL.KVK` (enum)
-- `NL.KVK.Number` (struct)
-- `NL.KVK.Number.Error` (enum)
+- `NL.KVKNumber` (struct)
+- `NL.KVKNumber.Error` (enum)
