@@ -4,6 +4,13 @@ Use this package when you take a Dutch Chamber of Commerce number (KVK-nummer) a
 
 Class: standard.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/nl-kvk-number", branch: "main")`
+- `.product(name: "NL KVK Number", package: "nl-kvk-number")`
+
 ## Products
 
 - `NL KVK Number` (library)
