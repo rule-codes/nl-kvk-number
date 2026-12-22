@@ -1,5 +1,5 @@
 extension NL {
-    @frozen public struct KVKNumber: Sendable, Hashable {
+    @frozen public struct KVKNumber: Hashable {
         public let value: String
     }
 }
