@@ -16,6 +16,13 @@ extension `NL.KVKNumber Tests`.Test.Unit {
     func `eight digits are accepted`(text: String) throws {
         #expect(try NL.KVKNumber(text).value == text)
     }
+
+    @Test(arguments: ["69599084", "01234567"])
+    func `the description is the number itself, which reads back`(text: String) throws {
+        let value = try NL.KVKNumber(text)
+        #expect(String(describing: value) == text)
+        #expect(try NL.KVKNumber(String(describing: value)) == value)
+    }
 }
 
 extension `NL.KVKNumber Tests`.Test.`Edge Case` {
